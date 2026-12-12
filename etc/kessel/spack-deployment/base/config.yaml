@@ -1,2 +1,9 @@
 config:
   environments_root: $KESSEL_DEPLOYMENT/environments
+  locations:
+    data::
+    - $KESSEL_DEPLOYMENT/data
+    state::
+    - $KESSEL_DEPLOYMENT/state
+    cache::
+    - $KESSEL_DEPLOYMENT/cache

@@ -10,7 +10,7 @@ umask u=rwx,g=rx,o=
 rsync -a --no-p --no-g --chmod=ugo=rwX --exclude='.env' --exclude='/extern/*' --exclude='spack-mirror' \
       --exclude='spack-bootstrap' --exclude='/.git/modules/extern/*' \
       --exclude='/extern/*'  --exclude='/spack' --exclude='/spack-packages' --exclude='*spack.lock' \
-      --exclude='*.spack-env*' \
+      --exclude='*.spack-env*' --exclude='/data' \
       "$DEPLOYMENT_DIR/" "$DEST"
 
 rsync -a --no-p --no-g --chmod=ugo=rwX --include='{*__pycache__* "*.pyc"}' \
