@@ -10,7 +10,17 @@ shift
 
 spack build-env --dump "$dump_file" "$@" || exit 1
 
+# Slurm variables that are kept in the build environment. All other Slurm
+# variables are job or site specific and must not be cached, since the build
+# environment may be sourced in another job or on another node.
+slurm_keep_vars=(
+  'SLURM_MPI_TYPE'
+)
+slurm_keep=$(IFS='|'; echo "${slurm_keep_vars[*]}")
+
 # filter common batch system variables or X11 forwarding vars
-grep -Ev '^(FLUX_|SLURM_|XPC_|DISPLAY|XAUTHORITY)' "$dump_file" > "$dump_file.tmp"
+awk -v keep="^(${slurm_keep})=" \
+    -v drop='^(FLUX_[A-Z0-9_]*|SLURMD?_[A-Z0-9_]*|XPC_[A-Z0-9_]*|DISPLAY|XAUTHORITY|PELOCAL_[A-Z0-9_]*)=' \
+    '$0 ~ keep || $0 !~ drop' "$dump_file" > "$dump_file.tmp"
 echo "PS1='(build) ${KESSEL_PARENT_PROMPT}'" >> "$dump_file.tmp"
 mv "$dump_file.tmp" "$dump_file"
